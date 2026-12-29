@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Check my level</title><link rel="stylesheet" href="engine/style.css"></head><body><main>
+<h1>Check my level</h1>
+<p>The page plays <b>my_level.js</b> with your <b>game.js</b> and holds it against seven rules. It cannot tell if your level is beautiful or fun. A person has to say that.</p>
+<div id="out"></div><p class="small">Copy these lines into your logbook:</p><pre id="copy"></pre>
+</main><script src="engine/play.js"></script><script src="engine/level_1.js"></script><script src="my_level.js"></script><script src="game.js"></script>
+<script>
+const out=document.getElementById("out"),bad=t=>{const p=document.createElement("p");p.className="bad";p.textContent=t;out.append(p)};
+if(typeof makeGame!=="function")bad(CANNOT_READ);else if(typeof MY_LEVEL==="undefined")bad("The page cannot read my_level.js. Press F12, open the Console and read the red line. It names the line.");
+else try{const rows=checkLevel(makeGame,MY_LEVEL),t=document.createElement("table");t.innerHTML="<tr><th>Rule</th><th>Found</th><th></th></tr>";
+for(const r of rows){const w=t.insertRow();w.insertCell().textContent=r.rule;w.insertCell().textContent=r.found;const d=w.insertCell();d.textContent=r.good?"PASS":"FAIL";d.className=r.good?"pass":"fail"}
+out.append(t);document.getElementById("copy").textContent=rows.map((r,i)=>`${i+1}. ${r.good?"PASS":"FAIL"}: ${r.found}`).join("\n")+"\n\n"+MY_LEVEL.map(r=>JSON.stringify(r)).join("\n")}catch(e){bad(e.message)}
+</script></body></html>

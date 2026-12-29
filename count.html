@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Count the records</title><link rel="stylesheet" href="engine/style.css"></head><body><main>
+<h1>Count the records</h1>
+<p>This page runs your <b>count.js</b>. After a change, save the file and load this page again.</p><p class="bad" id="bad"></p><pre id="out"></pre>
+</main><script>const show=x=>{document.getElementById("out").textContent+=(typeof x==="object"?JSON.stringify(x):x)+"\n"};addEventListener("error",e=>{document.getElementById("bad").textContent="Your code stopped"+(e.lineno?" near line "+e.lineno:"")+": "+(e.message||"a file is missing")});</script>
+<script src="records.js"></script><script src="count.js"></script></body></html>

@@ -1,0 +1,74 @@
+A LETTER
+
+Dear people of the moth,
+
+I am the one who played your game for a whole evening and let the
+soup burn. It was worth it.
+
+I play everything with my right hand. The left one retired some years
+ago, and it did not even give a speech. The right one does the garden,
+the letters and the trumpet, so please do not worry about it. But it
+has one habit that you should know: it presses one key at a time. From
+the arrow key to the space bar, and back again, it needs about a
+quarter of a second.
+
+I have reached the third lamp so often that it greets me by name. I
+have never seen the fourth. Is it nice there?
+
+With kind regards, also from the soup,
+Alma
+
+
+A NOTE FROM LINA
+
+I want Alma to see the last lamp. I have two wishes:
+
+1. It stays the same game. The lamps are as far away for Alma as for
+   everybody else, and a jump is as long as it is today. A moth that
+   rests on a lamp stays there.
+2. Players who are happy now do not notice anything.
+
+So let us make it a choice. Please call it the one-hand setting.
+
+Lina
+
+
+THREE IDEAS FROM JONAS
+
+The game gets the player's choice in settings.oneHand. It is true when
+the box is ticked, and false for everybody else. In game.js you can
+write if (settings.oneHand) { ... }. As soon as your code uses this
+name, the box appears under the picture in index.html.
+
+GO ON
+When the player lets go of an arrow key, the moth goes on the same way
+for a few steps, as if the key were still down. For how many steps?
+That is for you to find out.
+
+JUMP THE LAST WAY
+When the moth jumps, it goes at top speed in the way of the last arrow
+key, and it goes on that way until it lands.
+
+A STRONGER JUMP
+The moth jumps with more force, so it is in the air for longer. For a
+start, take 1.5 times JUMP in the function jump.
+
+I have not tried any of them. Take two.
+
+One more thing, since you ask why nobody told us about presses that
+come a little after the edge. Good games do this quietly. The game
+Celeste is known for being hard. It still lets you jump for a tenth
+of a second after you have left the edge. Its makers have put that
+piece of their code on the internet, and there it stands: 0.1.
+
+Jonas
+
+
+The four scores in robots.html, button Part 4
+
+Farthest lamp     how far a robot gets that plays like Alma, of 10
+Rests that hold   the robot lets go of the arrow key before the middle
+                  of a lamp. Does the moth stay on the lamp? 64 tries
+Longest jump      in points. In the old game it is 96
+Other players     20 small hops with the setting off. Are they the
+the same          same as in the old game?

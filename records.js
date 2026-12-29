@@ -1,0 +1,72 @@
+// What the game wrote down for the 60 letters, one row for each letter. A second has 60 steps.
+//   letter   the number of the letter in letters.txt
+//   lamp     the lamp that was nearest to the press in time. The first lamp is 1
+//   landed   the step in which the moth landed on this lamp
+//   pressed  the step in which the player's jump key went down
+//   left     the step in which the moth walked over the edge of this lamp
+//   key      what Jonas's key test says about this press
+//   jumped   did the moth jump for this press?
+// In no row are two of the three steps the same.
+
+const RECORDS = [
+  { letter:  1, lamp: 2, landed: 2521, pressed: 2564, left: 2563, key: "arrived", jumped: "no" },
+  { letter:  2, lamp: 8, landed: 1629, pressed: 1627, left: 1664, key: "arrived", jumped: "no" },
+  { letter:  3, lamp: 9, landed: 2556, pressed: 2613, left: 2591, key: "arrived", jumped: "no" },
+  { letter:  4, lamp: 9, landed:  633, pressed:  695, left:  692, key: "arrived", jumped: "no" },
+  { letter:  5, lamp: 3, landed:  468, pressed:  514, left:  509, key: "arrived", jumped: "no" },
+  { letter:  6, lamp: 3, landed: 2059, pressed: 2055, left: 2095, key: "arrived", jumped: "no" },
+  { letter:  7, lamp: 4, landed: 2770, pressed: 2835, left: 2831, key: "arrived", jumped: "no" },
+  { letter:  8, lamp: 5, landed: 2524, pressed: 2598, left: 2567, key: "arrived", jumped: "no" },
+  { letter:  9, lamp: 9, landed:  562, pressed:  605, left:  603, key: "arrived", jumped: "no" },
+  { letter: 10, lamp: 8, landed:  216, pressed:  260, left:  257, key: "arrived", jumped: "no" },
+  { letter: 11, lamp: 5, landed: 2768, pressed: 2820, left: 2816, key: "arrived", jumped: "no" },
+  { letter: 12, lamp: 3, landed: 2132, pressed: 2195, left: 2192, key: "arrived", jumped: "no" },
+  { letter: 13, lamp: 6, landed: 2501, pressed: 2548, left: 2544, key: "arrived", jumped: "no" },
+  { letter: 14, lamp: 6, landed: 1546, pressed: 1544, left: 1583, key: "arrived", jumped: "no" },
+  { letter: 15, lamp: 9, landed: 2657, pressed: 2654, left: 2687, key: "arrived", jumped: "no" },
+  { letter: 16, lamp: 4, landed: 1136, pressed: 1203, left: 1199, key: "arrived", jumped: "no" },
+  { letter: 17, lamp: 2, landed:  447, pressed:  521, left:  515, key: "arrived", jumped: "no" },
+  { letter: 18, lamp: 5, landed: 1678, pressed: 1749, left: 1743, key: "arrived", jumped: "no" },
+  { letter: 19, lamp: 9, landed: 2798, pressed: 2795, left: 2847, key: "arrived", jumped: "no" },
+  { letter: 20, lamp: 8, landed: 1747, pressed: 1806, left: 1803, key: "arrived", jumped: "no" },
+  { letter: 21, lamp: 2, landed: 1337, pressed: 1401, left: 1397, key: "arrived", jumped: "no" },
+  { letter: 22, lamp: 6, landed: 2789, pressed: 2830, left: 2827, key: "arrived", jumped: "no" },
+  { letter: 23, lamp: 7, landed: 1561, pressed: 1599, left: 1595, key: "arrived", jumped: "no" },
+  { letter: 24, lamp: 8, landed:  772, pressed:  831, left:  829, key: "arrived", jumped: "no" },
+  { letter: 25, lamp: 5, landed:  310, pressed:  341, left:  336, key: "arrived", jumped: "no" },
+  { letter: 26, lamp: 4, landed:  211, pressed:  245, left:  243, key: "arrived", jumped: "no" },
+  { letter: 27, lamp: 3, landed:  774, pressed:  832, left:  830, key: "arrived", jumped: "no" },
+  { letter: 28, lamp: 9, landed: 1791, pressed: 1841, left: 1839, key: "arrived", jumped: "no" },
+  { letter: 29, lamp: 7, landed: 1564, pressed: 1615, left: 1598, key: "arrived", jumped: "no" },
+  { letter: 30, lamp: 3, landed: 1588, pressed: 1634, left: 1633, key: "arrived", jumped: "no" },
+  { letter: 31, lamp: 6, landed: 2571, pressed: 2565, left: 2616, key: "arrived", jumped: "no" },
+  { letter: 32, lamp: 4, landed: 2900, pressed: 2963, left: 2960, key: "arrived", jumped: "no" },
+  { letter: 33, lamp: 7, landed: 1780, pressed: 1843, left: 1841, key: "arrived", jumped: "no" },
+  { letter: 34, lamp: 8, landed: 1134, pressed: 1187, left: 1182, key: "arrived", jumped: "no" },
+  { letter: 35, lamp: 2, landed: 2428, pressed: 2424, left: 2468, key: "arrived", jumped: "no" },
+  { letter: 36, lamp: 6, landed:  183, pressed:  240, left:  236, key: "arrived", jumped: "no" },
+  { letter: 37, lamp: 8, landed: 2523, pressed: 2522, left: 2576, key: "arrived", jumped: "no" },
+  { letter: 38, lamp: 8, landed: 1465, pressed: 1502, left: 1501, key: "arrived", jumped: "no" },
+  { letter: 39, lamp: 8, landed: 1204, pressed: 1254, left: 1249, key: "arrived", jumped: "no" },
+  { letter: 40, lamp: 3, landed:  654, pressed:  708, left:  703, key: "arrived", jumped: "no" },
+  { letter: 41, lamp: 3, landed: 1017, pressed: 1078, left: 1076, key: "arrived", jumped: "no" },
+  { letter: 42, lamp: 7, landed: 2632, pressed: 2659, left: 2656, key: "arrived", jumped: "no" },
+  { letter: 43, lamp: 8, landed: 1854, pressed: 1883, left: 1879, key: "arrived", jumped: "no" },
+  { letter: 44, lamp: 2, landed: 2762, pressed: 2801, left: 2798, key: "arrived", jumped: "no" },
+  { letter: 45, lamp: 7, landed: 1717, pressed: 1763, left: 1757, key: "arrived", jumped: "no" },
+  { letter: 46, lamp: 8, landed: 1482, pressed: 1518, left: 1516, key: "arrived", jumped: "no" },
+  { letter: 47, lamp: 5, landed: 2759, pressed: 2818, left: 2815, key: "arrived", jumped: "no" },
+  { letter: 48, lamp: 4, landed:  453, pressed:  531, left:  512, key: "arrived", jumped: "no" },
+  { letter: 49, lamp: 6, landed: 1221, pressed: 1250, left: 1248, key: "arrived", jumped: "no" },
+  { letter: 50, lamp: 3, landed: 2430, pressed: 2463, left: 2458, key: "arrived", jumped: "no" },
+  { letter: 51, lamp: 2, landed: 1353, pressed: 1391, left: 1388, key: "arrived", jumped: "no" },
+  { letter: 52, lamp: 6, landed:  613, pressed:  610, left:  680, key: "arrived", jumped: "no" },
+  { letter: 53, lamp: 8, landed: 2703, pressed: 2775, left: 2771, key: "arrived", jumped: "no" },
+  { letter: 54, lamp: 9, landed:  443, pressed:  497, left:  494, key: "arrived", jumped: "no" },
+  { letter: 55, lamp: 6, landed: 2884, pressed: 2948, left: 2942, key: "arrived", jumped: "no" },
+  { letter: 56, lamp: 9, landed: 2593, pressed: 2643, left: 2640, key: "arrived", jumped: "no" },
+  { letter: 57, lamp: 9, landed: 2028, pressed: 2078, left: 2074, key: "arrived", jumped: "no" },
+  { letter: 58, lamp: 4, landed: 2241, pressed: 2305, left: 2280, key: "arrived", jumped: "no" },
+  { letter: 59, lamp: 9, landed: 1028, pressed: 1055, left: 1054, key: "arrived", jumped: "no" },
+  { letter: 60, lamp: 5, landed:  180, pressed:  225, left:  224, key: "arrived", jumped: "no" }
+];

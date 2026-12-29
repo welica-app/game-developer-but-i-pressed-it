@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Run my tests</title><link rel="stylesheet" href="engine/style.css"></head><body><main>
+<h1>Run my tests</h1>
+<p>Each test from <b>my_tests.js</b> runs twice: once with the old game and once with your <b>game.js</b>. After a change, save the file and load this page again.</p>
+<div id="out"></div><p class="small">Copy these lines into your logbook:</p><pre id="copy"></pre>
+</main><script src="engine/play.js"></script><script>const TESTS=[];function test(name,record,must){TESTS.push([name,record,must])}</script><script src="old/game.js"></script><script>const oldGame = makeGame; makeGame = undefined;</script><script src="game.js"></script><script src="my_tests.js"></script>
+<script>
+const out=document.getElementById("out"),lines=[],say=t=>{const p=document.createElement("p");p.className="bad";p.textContent=t;out.append(p)};
+if(typeof makeGame!=="function")say(CANNOT_READ);else if(!TESTS.length)say("The page found no test. Press F12, open the Console and read the red line. It names the line in my_tests.js.");
+else{const t=document.createElement("table");t.innerHTML="<tr><th>Test</th><th>Jumps there must be</th><th>Old game</th><th>Your game</th></tr>";
+for(const [name,r,must] of TESTS){const row=t.insertRow(),cell=(x,k)=>{const d=row.insertCell();d.textContent=x;if(k)d.className=k},p=r?[].concat(r.pressed):[];cell(name);cell(must);
+const ok=r&&[r.landed,r.left,...p].every(Number.isInteger)&&p.length&&r.left>r.landed&&r.left-r.landed<=300&&p.every(x=>x>=r.landed-60&&x<=r.left+60)&&[0,1,2,3].includes(must);
+if(!ok){cell("not run","fail");cell("A test needs landed, left and pressed in whole steps. left comes after landed, and each press lies at most 60 steps outside the two. The last number says how many jumps.","fail");lines.push(name+": not run");continue}
+const res=[oldGame,makeGame].map(g=>{try{return playRecord(g,oldGame,r)}catch(e){return "stopped: "+e.message}});for(const j of res)cell((j===must?"PASS":"FAIL")+", jumps: "+j,j===must?"pass":"fail");
+lines.push(`${name} (landed ${r.landed}, left ${r.left}, pressed ${p.join(" and ")}, must be ${must}). Old game: ${res[0]===must?"PASS":"FAIL"}. Your game: ${res[1]===must?"PASS":"FAIL"}.`)}
+out.append(t);document.getElementById("copy").textContent=lines.join("\n")}
+</script></body></html>
